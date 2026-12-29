@@ -9,8 +9,8 @@
   const mobile = matchMedia('(max-width: 760px)');
   const anchors = Array.from(nav.querySelectorAll('a'));
   const sections = anchors.map(a => document.querySelector(a.hash));
-  const read = key => { try { return localStorage.getItem('gempeak.' + key); } catch { return null; } };
-  const save = (key, value) => { try { localStorage.setItem('gempeak.' + key, value); } catch {} };
+  const read = key => { try { return localStorage.getItem('monsolia.' + key); } catch { return null; } };
+  const save = (key, value) => { try { localStorage.setItem('monsolia.' + key, value); } catch {} };
   const texts = Array.from(document.querySelectorAll('[data-en], [data-alt], [data-label]'), el => {
     const attr = el.hasAttribute('data-alt') ? 'alt' : el.hasAttribute('data-label') ? 'aria-label' : '';
     return {el, attr, vi: attr ? el.getAttribute(attr) : el.textContent, en: el.dataset.en || el.dataset.alt || el.dataset.label};
@@ -23,6 +23,7 @@
     root.classList.toggle('paused', paused);
     root.classList.toggle('motion-ok', !paused);
     motion.setAttribute('aria-pressed', String(paused));
+    document.querySelector('.mascot').disabled = paused;
     const label = root.lang === 'vi'
       ? (paused ? 'Bật chuyển động' : 'Dừng chuyển động')
       : (paused ? 'Resume motion' : 'Pause motion');
@@ -37,8 +38,8 @@
       else text.el.textContent = text[lang];
     }
     for (const button of langs.children) button.setAttribute('aria-pressed', String(button.lang === lang));
-    document.title = lang === 'vi' ? title : 'GemPeak Studio — Indie Mobile Games | MindQuest & Pantry Pals';
-    description.content = lang === 'vi' ? original : 'Discover MindQuest picture puzzles and the relaxing food sorting game Pantry Pals: Cozy Sort from indie mobile game studio GemPeak.';
+    document.title = lang === 'vi' ? title : 'Monsolia Games — Indie Mobile Games | MindQuest & Pantry Pals';
+    description.content = lang === 'vi' ? original : 'Discover MindQuest picture puzzles and the relaxing food sorting game Pantry Pals: Cozy Sort from Monsolia Games.';
     setMotion(root.classList.contains('paused'));
   }
 
