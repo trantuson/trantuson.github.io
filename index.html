@@ -22,6 +22,22 @@
   <script src="studio.js" defer></script>
   <script src="mascot.js" defer></script>
   <noscript><style>@media(max-width:760px){header{position:relative}.bar{flex-direction:column;height:auto;padding:15px 0 8px}.tools{display:none}nav{display:flex;flex-direction:row;position:static;justify-content:center;gap:14px;padding:0;box-shadow:none}nav a{font-size:14px}}.sky>*,.mascot img{animation:none}</style></noscript>
+  <script>
+    // Keep copied homepage links clean without dropping other campaign parameters or anchors.
+    (() => {
+      if (location.search !== '?utm_source=chatgpt.com') return;
+      history.replaceState(history.state, '', location.pathname + location.hash);
+    })();
+  </script>
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebSite",
+      "name": "GemPeak Studio",
+      "alternateName": "GemPeak",
+      "url": "https://trantuson.github.io/"
+    }
+  </script>
   <script type="application/ld+json">
     {"@context":"https://schema.org","@type":"Organization","name":"GemPeak Studio","url":"https://trantuson.github.io/","logo":"https://trantuson.github.io/assets/mark.png","email":"gempeakstudio@gmail.com","slogan":"Small Games, Big Joy."}
   </script>
