@@ -22,6 +22,13 @@
   function setMotion(paused) {
     root.classList.toggle('paused', paused);
     root.classList.toggle('motion-ok', !paused);
+    artButtons.forEach(button => { button.hidden = paused || !button.animate; });
+    if (paused) {
+      document.querySelectorAll('.confetti').forEach(el => el.remove());
+      document.querySelectorAll('.cover img').forEach(img => {
+        if (img.getAnimations) img.getAnimations().forEach(effect => effect.cancel());
+      });
+    }
     motion.setAttribute('aria-pressed', String(paused));
     document.querySelector('.mascot').disabled = paused;
     const label = root.lang === 'vi'
@@ -82,6 +89,8 @@
     queued = true;
     requestAnimationFrame(() => {
       queued = false;
+      const range = Math.max(1, root.scrollHeight - innerHeight);
+      progress.style.transform = 'scaleX(' + Math.max(0, Math.min(1, scrollY / range)) + ')';
       let index = 0;
       sections.forEach((s, i) => {
         if (s.getBoundingClientRect().top <= Math.max(100, innerHeight * .3)) index = i;
@@ -102,20 +111,93 @@
   window.addEventListener('load', highlight);
   window.addEventListener("hashchange", highlight);
 
+  // The cottage stays usable with motion turned off.
+  const about = document.querySelector('#about');
+  const lights = about.querySelector('.light-switch');
+  lights.hidden = false;
+  lights.addEventListener('click', () => {
+    lights.setAttribute('aria-pressed', String(about.classList.toggle('dusk')));
+  });
+
+  const progress = document.querySelector('.progress');
+  const artButtons = document.querySelectorAll('.play-art');
+  const finePointer = matchMedia('(hover: hover) and (pointer: fine)');
+  for (const button of artButtons) {
+    const card = button.closest('.game');
+    const cover = button.parentElement;
+    let frame;
+    function reset() {
+      cancelAnimationFrame(frame);
+      card.style.removeProperty('--rx');
+      card.style.removeProperty('--ry');
+    }
+    card.addEventListener('pointermove', event => {
+      if (!finePointer.matches || button.hidden || event.pointerType !== 'mouse') return;
+      cancelAnimationFrame(frame);
+      frame = requestAnimationFrame(() => {
+        const box = card.getBoundingClientRect();
+        const x = (event.clientX - box.left) / box.width - .5;
+        const y = (event.clientY - box.top) / box.height - .5;
+        card.style.setProperty('--ry', x * 9 + 'deg');
+        card.style.setProperty('--rx', -y * 7 + 'deg');
+      });
+    });
+    card.addEventListener('pointerleave', reset);
+    card.addEventListener('pointercancel', reset);
+
+    // Use local coordinates so the burst also follows a tap on a small screen.
+    button.addEventListener('click', event => {
+      if (button.hidden || !button.animate) return;
+      const x = event.detail ? event.offsetX : cover.clientWidth * .5;
+      const y = event.detail ? event.offsetY : cover.clientHeight * .52;
+      const pantry = card.classList.contains('pantry');
+      const colors = pantry ? ['#ff5476','#fff1d0','#ff7979'] : ['#ffdf4a','#fffef1','#83ffdf'];
+      const radius = Math.min(cover.clientWidth * .28, 132);
+      cover.querySelectorAll('.confetti').forEach(el => el.remove());
+      for (let i = 0; i < 12; i++) {
+        const dot = document.createElement('i');
+        dot.className = 'confetti ' + (pantry ? 'heart' : 'star');
+        dot.setAttribute('aria-hidden','true');
+        dot.style.cssText = 'left:' + x + 'px;top:' + y + 'px;background:' + colors[i%3];
+        cover.append(dot);
+        const angle = i * Math.PI / 6;
+        const distance = radius * (i%2 ? .62 : 1);
+        const dx = Math.cos(angle) * distance;
+        const dy = Math.sin(angle) * distance * .78 - 22;
+        const fly = dot.animate([
+          {transform:'scale(.12)',opacity:0},
+          {opacity:1,offset:.14},
+          {transform:'translate(' + dx*.75 + 'px,' + (dy*.75-10) + 'px) scale(1.1) rotate(' + dx*.35 + 'deg)',opacity:1,offset:.56},
+          {transform:'translate(' + dx + 'px,' + dy + 'px) scale(.4) rotate(' + dx*.6 + 'deg)',opacity:0}
+        ], {duration:680 + 80*(i%4), easing:'ease-out'});
+        fly.onfinish = fly.oncancel = () => dot.remove();
+      }
+      cover.querySelector('img').animate([
+        {transform:'scale(1)'},{transform:'scale(1.065)',offset:.35},{transform:'scale(1)'}
+      ], {duration:480,easing:'ease-in-out'});
+    });
+  }
+
+  // Replay entrances only after the whole item has left the viewport.
+  if ('IntersectionObserver' in window) {
+    const observer = new IntersectionObserver(entries => {
+      for (const entry of entries) {
+        const el = entry.target;
+        el.classList.toggle('in-view', entry.isIntersecting);
+        if (entry.isIntersecting && !root.classList.contains('paused')) {
+          el.classList.add('pop');
+        } else if (!entry.isIntersecting && !el.getAnimations?.().some(a => a.animationName === 'arrive')) {
+          el.classList.remove('pop');
+        }
+      }
+    });
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+  } else {
+    document.querySelectorAll('.reveal').forEach(el => el.classList.add('in-view'));
+  }
+
   setLanguage(read('lang') === 'en' ? 'en' : 'vi');
   setMotion(reduce.matches || read('motion') === 'off');
   langs.hidden = menu.hidden = motion.hidden = false;
   highlight();
-  if ('IntersectionObserver' in window) {
-    const observer = new IntersectionObserver(entries => {
-      for (const entry of entries) {
-        if (!entry.isIntersecting) continue;
-        if (!root.classList.contains('paused') && !reduce.matches) entry.target.classList.add('pop');
-        observer.unobserve(entry.target);
-      }
-    }, {threshold: .08});
-    document.querySelectorAll('.reveal').forEach(el => {
-      if (el.getBoundingClientRect().top >= innerHeight) observer.observe(el);
-    });
-  }
 })();

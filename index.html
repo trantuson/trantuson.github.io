@@ -7,8 +7,8 @@
   <meta name="description" content="Khám phá game di động của Monsolia Games. Giải đố hình ảnh cùng MindQuest và thư giãn xếp đồ ăn với Pantry Pals: Cozy Sort (Tủ Lạnh Vui Nhộn).">
   <meta name="theme-color" content="#fff6e5">
   <link rel="canonical" href="https://trantuson.github.io/">
-  <link rel="icon" type="image/svg+xml" href="assets/monsolia.svg?v=pad1">
-  <link rel="apple-touch-icon" href="assets/monsolia.png?v=pad1">
+  <link rel="icon" type="image/svg+xml" href="assets/monsolia.svg?v=line2">
+  <link rel="apple-touch-icon" href="assets/monsolia.png?v=line2">
   <link rel="preload" href="assets/baloo.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/nunito.woff2" as="font" type="font/woff2" crossorigin>
   <meta property="og:type" content="website">
@@ -21,8 +21,8 @@
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="Monsolia Games — Sol vẫy tay trên đỉnh núi ngập nắng.">
   <meta name="twitter:card" content="summary_large_image">
-  <link rel="stylesheet" href="style.css?v=sun1">
-  <script src="studio.js?v=sun1" defer></script>
+  <link rel="stylesheet" href="style.css?v=peaks2">
+  <script src="studio.js?v=peaks2" defer></script>
   <script src="mascot.js?v=sun1" defer></script>
   <noscript><style>@media(max-width:760px){header{position:relative}.bar{flex-direction:column;height:auto;padding:15px 0 8px}.tools{display:none}nav{display:flex;flex-direction:row;position:static;justify-content:center;gap:14px;padding:0;box-shadow:none}nav a{font-size:14px}}.mascot{pointer-events:none}</style></noscript>
   <script>
@@ -42,7 +42,7 @@
     }
   </script>
   <script type="application/ld+json">
-    {"@context":"https://schema.org","@type":"Organization","name":"Monsolia Games","url":"https://trantuson.github.io/","logo":"https://trantuson.github.io/assets/monsolia.png?v=pad1","email":"monsoliagames@gmail.com","slogan":"Land of Sunny Peaks"}
+    {"@context":"https://schema.org","@type":"Organization","name":"Monsolia Games","url":"https://trantuson.github.io/","logo":"https://trantuson.github.io/assets/monsolia.png?v=line2","email":"monsoliagames@gmail.com","slogan":"Land of Sunny Peaks"}
   </script>
 </head>
 <body>
@@ -55,11 +55,16 @@
     <symbol id="mail" viewBox="0 0 24 24"><rect x="2" y="4.5" width="20" height="15" rx="3"/><path d="m3 6 9 7 9-7"/></symbol>
     <symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
     <symbol id="rays" viewBox="0 0 40 48"><path d="m6 13 3-10M16 23 32 9M22 36l13-1" stroke="currentColor" stroke-width="6" stroke-linecap="round" fill="none"/></symbol>
+    <path id="mist" d="M0 5Q77 0 135 32Q188 15 247 42Q304 22 361 42Q440 16 526 40Q629 18 696 45Q805 24 894 45Q969 20 1030 38Q1094 12 1160 36Q1220 5 1284 28Q1361 0 1440 7V64H0Z"/>
+    <symbol id="glimmer" viewBox="0 0 32 32">
+      <path d="M12 5Q14 16 23 18Q14 20 12 30Q10 20 1 18Q10 16 12 5Z" fill="#ffdb57" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+      <path d="M25 2V12M20 7H30M25 23V29M22 26H28" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/>
+    </symbol>
   </svg>
   <a class="skip" href="#main" data-en="Skip to content">Đến nội dung chính</a>
   <header>
     <div class="wrap bar">
-      <a class="brand" href="#home" lang="en"><img src="assets/monsolia.svg?v=pad1" alt="" width="66" height="51"><span>Monsolia <b>Games</b></span></a>
+      <a class="brand" href="#home" lang="en"><img src="assets/monsolia.svg?v=line2" alt="" width="66" height="51"><span>Monsolia <b>Games</b></span></a>
       <nav id="links" aria-label="Điều hướng chính" data-label="Main navigation">
         <a href="#home" data-en="Home" aria-current="location">Trang chủ</a>
         <a href="#games" data-en="Games">Trò chơi</a>
@@ -74,6 +79,7 @@
         <button id="menu" aria-label="Trình đơn" data-label="Menu" aria-expanded="false" aria-controls="links" type="button" hidden><i></i><i></i><i></i></button>
       </div>
     </div>
+    <div class="progress" aria-hidden="true"></div>
   </header>
   <main id="main">
     <section id="home" aria-labelledby="slogan">
@@ -198,10 +204,13 @@
       <button id="motion" type="button" hidden aria-label="Dừng chuyển động" aria-pressed="false"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6v12m6-12v12" stroke-width="4"/><path d="M7 5v14l11-7Z" fill="currentColor"/></svg></button>
     </section>
     <section class="wrap games" id="games" aria-labelledby="games-title">
-      <h2 id="games-title" class="big-title"><svg aria-hidden="true"><use href="#rays"/></svg><span data-en="Our Games">Game của chúng mình</span><svg aria-hidden="true"><use href="#rays"/></svg></h2>
+      <h2 id="games-title" class="big-title reveal"><svg aria-hidden="true"><use href="#rays"/></svg><span data-en="Our Games">Game của chúng mình</span><svg aria-hidden="true"><use href="#rays"/></svg></h2>
       <div class="collection">
-        <article class="game reveal">
+        <article class="game quest reveal">
           <div class="cover"><img src="assets/mindquest.webp" alt="Kính lúp, thẻ hình và ô chữ của MindQuest" data-alt="A magnifying glass, picture cards and letter tiles in MindQuest" width="960" height="480">
+            <span class="lens" aria-hidden="true"></span>
+            <span class="glints" aria-hidden="true"><i></i><i></i><i></i></span>
+            <button type="button" class="play-art" hidden aria-label="Làm lấp lánh kính lúp MindQuest" data-label="Make the MindQuest lens sparkle"><svg aria-hidden="true"><use href="#glimmer"/></svg></button>
             <span class="badge"><svg class="icon" aria-hidden="true"><use href="#clock"/></svg><span data-en="Coming Soon">Sắp ra mắt</span></span>
           </div>
           <div class="details">
@@ -209,8 +218,10 @@
             <p data-en="What word connects the pictures? Follow the clues, solve the word puzzles and pick up a fun fact along the way in this Android game.">Nhìn hình, đoán chữ và khám phá những kiến thức thú vị qua từng câu đố trên Android.</p>
           </div>
         </article>
-        <article class="game reveal">
+        <article class="game pantry reveal">
           <div class="cover"><img src="assets/pantry.webp" alt="Những món ăn vui nhộn trong tủ lạnh xanh mint" data-alt="Smiling food characters in a mint-green fridge" width="960" height="480">
+            <span class="hearts" aria-hidden="true"><i></i><i></i><i></i></span>
+            <button type="button" class="play-art" hidden aria-label="Thả tim cho Pantry Pals" data-label="Send hearts to Pantry Pals"><svg aria-hidden="true"><use href="#glimmer"/></svg></button>
             <span class="badge"><svg class="icon" aria-hidden="true"><use href="#clock"/></svg><span data-en="Coming Soon">Sắp ra mắt</span></span>
           </div>
           <div class="details">
@@ -221,24 +232,48 @@
       </div>
     </section>
     <section class="about" id="about" aria-labelledby="about-title">
-      <div class="wrap story reveal">
-        <img loading="lazy" src="assets/chalet.webp" alt="Ngôi nhà của Monsolia giữa những đỉnh núi đầy nắng" data-alt="Monsolia’s mountain cottage among the sunny peaks" width="970" height="647">
-        <div>
+      <svg class="cloud-edge top" viewBox="0 0 1440 64" preserveAspectRatio="none" aria-hidden="true"><use href="#mist"/></svg>
+      <div class="wrap story">
+        <div class="island reveal">
+          <div class="cottage">
+            <img loading="lazy" src="assets/chalet.webp" alt="Ngôi nhà của Monsolia giữa những đỉnh núi đầy nắng" data-alt="Monsolia’s mountain cottage among the sunny peaks" width="970" height="647">
+            <span class="windows" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+            <span class="smoke" aria-hidden="true"><i></i><i></i><i></i></span>
+            <span class="fireflies" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+          </div>
+          <button class="light-switch" type="button" hidden aria-pressed="false" aria-label="Ánh hoàng hôn ở Monsolia" data-label="Sunset in Monsolia">
+            <svg viewBox="0 0 40 40" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round">
+              <g class="sunset"><path d="M9 24a11 11 0 1 1 22 0" fill="#ff9756"/><path d="M3 24h34M8 29h24M15 34h10M20 4v4M5 11l3 3m27-3-3 3"/></g>
+              <g class="daylight"><circle cx="20" cy="20" r="9" fill="#ffcc49"/><path d="M20 3v4m0 26v4M3 20h4m26 0h4M8 8l3 3m18 18 3 3M8 32l3-3m18-18 3-3"/></g>
+            </svg>
+          </button>
+        </div>
+        <div class="story-text reveal">
           <h2 id="about-title" data-en="About Monsolia Games">Về Monsolia Games</h2>
           <p data-en="High in the mountains lies Monsolia, a land where the sun never sets. Sol, our little sun in a hiking hat, has a new place to show you in every game.">Trên đỉnh núi có một xứ sở tên là Monsolia, nơi mặt trời chẳng bao giờ tắt. Ở đó, Sol đội chiếc mũ leo núi, sẵn sàng dẫn bạn đến một vùng đất mới trong mỗi trò chơi.</p>
           <p data-en="We’re an independent mobile game studio. We make puzzles and cozy games you can pick up for a few minutes, whether you feel like cracking a clue or tidying a shelf.">Chúng mình là một studio game di động độc lập. Từ việc tìm ra đáp án một câu đố đến xếp gọn một ngăn tủ, chúng mình muốn mang niềm vui đến cả những phút nghỉ ngắn nhất của bạn.</p>
         </div>
       </div>
+      <svg class="cloud-edge bottom" viewBox="0 0 1440 64" preserveAspectRatio="none" aria-hidden="true"><use href="#mist"/></svg>
     </section>
-    <section class="wrap contact reveal" id="contact" aria-labelledby="contact-title">
-      <h2 id="contact-title" class="big-title"><svg aria-hidden="true"><use href="#rays"/></svg><span data-en="Get in touch">Liên hệ</span><svg aria-hidden="true"><use href="#rays"/></svg></h2>
+    <section class="wrap contact" id="contact" aria-labelledby="contact-title">
+      <svg class="flight reveal" viewBox="0 0 540 112" aria-hidden="true" fill="none" stroke-linecap="round" stroke-linejoin="round">
+        <path class="trail" d="M7 82C68 38 130 105 186 85C256 60 182 14 180 56C177 108 286 99 338 64C418 10 458 15 529 40" stroke="#eea44d" stroke-width="3.5" stroke-dasharray="4 10"/>
+        <g class="plane">
+          <path d="M306 56 390 10 369 78 342 61 327 78 329 60Z" fill="#fffdf6" stroke="#24405c" stroke-width="4"/>
+          <path d="M329 60 390 10 342 61 327 78Z" fill="#ffb447" stroke="#24405c" stroke-width="3.5"/>
+          <path d="M342 61 390 10 369 78Z" fill="#ff8653" stroke="#24405c" stroke-width="3.5"/>
+          <path d="m354 60 10 6" stroke="#ffdab0" stroke-width="4"/>
+        </g>
+      </svg>
+      <h2 id="contact-title" class="big-title reveal"><svg aria-hidden="true"><use href="#rays"/></svg><span data-en="Get in touch">Liên hệ</span><svg aria-hidden="true"><use href="#rays"/></svg></h2>
       <p data-en="Have a question, feedback or a collaboration in mind? We’d love to hear from you.">Bạn muốn góp ý, hỏi về trò chơi hay cùng hợp tác? Gửi thư cho chúng mình nhé!</p>
-      <a class="email" href="mailto:monsoliagames@gmail.com"><svg aria-hidden="true" class="icon"><use href="#mail"/></svg>monsoliagames@gmail.com</a>
+      <a class="email reveal" href="mailto:monsoliagames@gmail.com"><svg aria-hidden="true" class="icon"><use href="#mail"/></svg>monsoliagames@gmail.com</a>
     </section>
   </main>
   <footer>
     <div class="wrap foot">
-      <a class="brand" href="#home" lang="en"><img src="assets/monsolia.svg?v=pad1" alt="" width="66" height="51"><span>Monsolia <b>Games</b></span></a>
+      <a class="brand" href="#home" lang="en"><img src="assets/monsolia.svg?v=line2" alt="" width="66" height="51"><span>Monsolia <b>Games</b></span></a>
       <a href="/mindquest-privacy/" data-en="MindQuest Privacy Policy">Chính sách quyền riêng tư MindQuest</a>
       <a href="mailto:monsoliagames@gmail.com">monsoliagames@gmail.com</a>
       <small>© 2026 Monsolia Games</small>
