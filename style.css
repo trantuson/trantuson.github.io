@@ -401,11 +401,11 @@ header .brand img{filter:saturate(1.5) brightness(.88)}
 @keyframes chime{0%,65%,100%{translate:0 0;rotate:0deg}73%{translate:0 -9%;rotate:4deg}81%{translate:0 1%;rotate:-4deg}88%{rotate:2deg}}
 @keyframes pulse-rays{0%,35%,100%{scale:1}15%{scale:1.19}25%{scale:.88}}
 .motion-ok .launch.pop{animation:none}
-.motion-ok .launch.pop .game{animation:card-land .92s cubic-bezier(.32,.07,.26,1) var(--wait) backwards}
+.motion-ok .launch.pop .game{animation:card-land .92s cubic-bezier(.32,.07,.26,1) var(--wait) both}
 .motion-ok .launch.in-view .details h3{animation:arrive .52s calc(.32s + var(--wait)) backwards}
 .motion-ok .launch.in-view .badge{animation:arrive .5s calc(.39s + var(--wait)) backwards,chime 3.8s calc(1s + var(--wait)) infinite}
 .motion-ok #games-title.in-view [data-en] span{animation:word-jump 4.5s ease-in-out var(--beat) infinite}
-.motion-ok #games-title.in-view .comet{animation:ink-line .65s .32s ease-out backwards}
+.motion-ok #games-title.in-view .comet{animation:ink-line .65s .32s ease-out both}
 .motion-ok #games-title.in-view .comet i{animation:race .78s .25s backwards,twinkle 2s 1.05s ease-in-out infinite}
 .motion-ok #games-title.in-view svg{animation:pulse-rays 4.5s .45s ease-in-out infinite}
 .quest{--rhythm:3.1s;--start:-.35s}
