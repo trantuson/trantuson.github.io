@@ -21,8 +21,8 @@
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="Monsolia Games — Sol vẫy tay trên đỉnh núi ngập nắng.">
   <meta name="twitter:card" content="summary_large_image">
-  <link rel="stylesheet" href="style.css?v=peaks2">
-  <script src="studio.js?v=peaks2" defer></script>
+  <link rel="stylesheet" href="style.css?v=leap3">
+  <script src="studio.js?v=leap3" defer></script>
   <script src="mascot.js?v=sun1" defer></script>
   <noscript><style>@media(max-width:760px){header{position:relative}.bar{flex-direction:column;height:auto;padding:15px 0 8px}.tools{display:none}nav{display:flex;flex-direction:row;position:static;justify-content:center;gap:14px;padding:0;box-shadow:none}nav a{font-size:14px}}.mascot{pointer-events:none}</style></noscript>
   <script>
@@ -203,34 +203,99 @@
       </svg>
       <button id="motion" type="button" hidden aria-label="Dừng chuyển động" aria-pressed="false"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6v12m6-12v12" stroke-width="4"/><path d="M7 5v14l11-7Z" fill="currentColor"/></svg></button>
     </section>
+    <div class="games-stage">
     <section class="wrap games" id="games" aria-labelledby="games-title">
-      <h2 id="games-title" class="big-title reveal"><svg aria-hidden="true"><use href="#rays"/></svg><span data-en="Our Games">Game của chúng mình</span><svg aria-hidden="true"><use href="#rays"/></svg></h2>
+      <h2 id="games-title" class="big-title reveal"><svg aria-hidden="true"><use href="#rays"/></svg><span class="games-heading"><span data-en="Our Games">Game của chúng mình</span><span class="comet" aria-hidden="true"><i></i></span></span><svg aria-hidden="true"><use href="#rays"/></svg></h2>
       <div class="collection">
-        <article class="game quest reveal">
-          <div class="cover"><img src="assets/mindquest.webp" alt="Kính lúp, thẻ hình và ô chữ của MindQuest" data-alt="A magnifying glass, picture cards and letter tiles in MindQuest" width="960" height="480">
-            <span class="lens" aria-hidden="true"></span>
-            <span class="glints" aria-hidden="true"><i></i><i></i><i></i></span>
-            <button type="button" class="play-art" hidden aria-label="Làm lấp lánh kính lúp MindQuest" data-label="Make the MindQuest lens sparkle"><svg aria-hidden="true"><use href="#glimmer"/></svg></button>
-            <span class="badge"><svg class="icon" aria-hidden="true"><use href="#clock"/></svg><span data-en="Coming Soon">Sắp ra mắt</span></span>
-          </div>
-          <div class="details">
-            <h3>MindQuest</h3>
-            <p data-en="What word connects the pictures? Follow the clues, solve the word puzzles and pick up a fun fact along the way in this Android game.">Nhìn hình, đoán chữ và khám phá những kiến thức thú vị qua từng câu đố trên Android.</p>
-          </div>
-        </article>
-        <article class="game pantry reveal">
-          <div class="cover"><img src="assets/pantry.webp" alt="Những món ăn vui nhộn trong tủ lạnh xanh mint" data-alt="Smiling food characters in a mint-green fridge" width="960" height="480">
-            <span class="hearts" aria-hidden="true"><i></i><i></i><i></i></span>
-            <button type="button" class="play-art" hidden aria-label="Thả tim cho Pantry Pals" data-label="Send hearts to Pantry Pals"><svg aria-hidden="true"><use href="#glimmer"/></svg></button>
-            <span class="badge"><svg class="icon" aria-hidden="true"><use href="#clock"/></svg><span data-en="Coming Soon">Sắp ra mắt</span></span>
-          </div>
-          <div class="details">
-            <h3 lang="en">Pantry Pals: Cozy Sort</h3>
-            <p data-en="Make room for a smiling strawberry and a carton of milk. Sort your favorite foods and unwind as each shelf falls into place.">Thư giãn cùng Tủ Lạnh Vui Nhộn. Xếp sữa, rau củ và những món ăn đáng yêu vào từng ngăn thật gọn gàng.</p>
-          </div>
-        </article>
+        <div class="launch reveal">
+          <article class="game quest">
+            <div class="poster">
+              <div class="cover"><img src="assets/mindquest.webp" alt="Kính lúp, thẻ hình và ô chữ của MindQuest" data-alt="A magnifying glass, picture cards and letter tiles in MindQuest" width="960" height="480">
+                <span class="lens" aria-hidden="true"></span>
+                <span class="glints" aria-hidden="true"><i></i><i></i><i></i></span>
+                <span class="badge"><svg class="icon" aria-hidden="true"><use href="#clock"/></svg><span data-en="Coming Soon">Sắp ra mắt</span></span>
+              </div>
+              <button type="button" class="play-art" hidden aria-label="Cho mảnh ghép MindQuest nhảy và tung sao" data-label="Make the MindQuest puzzle piece jump and scatter stars"><svg class="cue" aria-hidden="true"><use href="#glimmer"/></svg>
+                <span class="perch" aria-hidden="true">
+                  <span class="trinket">?</span>
+                  <i></i><i></i>
+                  <span class="jumper">
+                    <svg class="pal" viewBox="0 0 132 124" aria-hidden="true" fill="none" stroke="#283459" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
+                      <defs>
+                        <linearGradient id="jade" x2=".27" y2="1"><stop stop-color="#c1ffb9"/><stop offset=".56" stop-color="#5bf1bf"/><stop offset="1" stop-color="#12bdab"/></linearGradient>
+                      </defs>
+                      <g class="legs" stroke-width="5">
+                        <path d="M54 91Q48 103 43 109M79 90Q80 104 90 110"/>
+                        <path fill="#4ac1ab" stroke-width="3.5" d="M48 116c-9 1-23 0-21-6 2-7 13-7 19-4q4 2 2 10ZM84 107q10-6 16 2c5 8-8 8-16 7q-4-3 0-9Z"/>
+                      </g>
+                      <g class="pal-arm" stroke-width="5"><path d="M36 75Q11 78 10 52"/><circle fill="#63efd0" cx="10" cy="49" r="5.8" stroke-width="3.5"/></g>
+                      <path d="M96 73q16 10 24-5" stroke-width="5"/><circle fill="#63efd0" cx="121" cy="66" r="5.5" stroke-width="3.5"/>
+                      <g transform="rotate(-9 66 64)">
+                        <path fill="url(#jade)" d="M32 91V74c0-8-15 2-15-13 0-14 15-6 15-13V38q0-8 8-8h14C65 30 44 6 66 6s1 24 12 24h14q8 0 8 8v12c0 10-16-3-16 13s16 3 16 13v15q0 8-8 8H40q-8 0-8-8Z"/>
+                        <path d="M39 49v-7q0-5 5-5h8M60 16q1-4 6-4" stroke="#f5ffdd" stroke-width="5"/>
+                        <path d="M40 91h50" stroke="#0ba99f" stroke-width="5"/>
+                        <g fill="#ff9781" stroke="none"><ellipse cx="44" cy="72" rx="6" ry="4"/><ellipse cx="81" cy="72" rx="6" ry="4"/></g>
+                        <g class="pal-eyes" fill="#273153" stroke="none"><ellipse cx="50" cy="62" rx="4.5" ry="6"/><ellipse cx="76" cy="62" rx="4.5" ry="6"/><g fill="white"><circle cx="51" cy="60" r="1.6"/><circle cx="77" cy="60" r="1.6"/></g></g>
+                        <path d="M57 71q6 8 12 0" stroke-width="3.6"/>
+                      </g>
+                    </svg>
+                  </span>
+                </span>
+              </button>
+            </div>
+            <div class="details">
+              <h3>MindQuest</h3>
+              <p data-en="What word connects the pictures? Follow the clues, solve the word puzzles and pick up a fun fact along the way in this Android game.">Nhìn hình, đoán chữ và khám phá những kiến thức thú vị qua từng câu đố trên Android.</p>
+            </div>
+          </article>
+        </div>
+        <div class="launch reveal">
+          <article class="game pantry">
+            <div class="poster">
+              <div class="cover"><img src="assets/pantry.webp" alt="Những món ăn vui nhộn trong tủ lạnh xanh mint" data-alt="Smiling food characters in a mint-green fridge" width="960" height="480">
+                <span class="hearts" aria-hidden="true"><i></i><i></i><i></i></span>
+                <span class="badge"><svg class="icon" aria-hidden="true"><use href="#clock"/></svg><span data-en="Coming Soon">Sắp ra mắt</span></span>
+              </div>
+              <button type="button" class="play-art" hidden aria-label="Cho dâu tây Pantry Pals nhảy và thả tim" data-label="Make the Pantry Pals strawberry jump and send hearts"><svg class="cue" aria-hidden="true"><use href="#glimmer"/></svg>
+                <span class="perch" aria-hidden="true">
+                  <span class="trinket">♥</span>
+                  <i></i><i></i>
+                  <span class="jumper">
+                    <svg class="pal" viewBox="0 0 132 124" aria-hidden="true" fill="none" stroke="#512d39" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+                      <defs>
+                        <linearGradient id="berry" x2=".26" y2="1"><stop stop-color="#ffb076"/><stop offset=".49" stop-color="#ff5756"/><stop offset="1" stop-color="#e53051"/></linearGradient>
+                        <linearGradient id="crown" x2="0" y2="1"><stop stop-color="#dfff68"/><stop offset="1" stop-color="#54bd42"/></linearGradient>
+                      </defs>
+                      <g class="legs" stroke-width="5">
+                        <path d="M58 93q-1 10-11 18m28-18q1 12 10 17"/>
+                        <path fill="#ff9574" stroke-width="3.5" d="M50 116q-23 3-18-6 6-8 17-3 3 6 1 9Zm31-9c9-5 20 0 18 6-2 5-12 4-18 3q-3-4 0-9Z"/>
+                      </g>
+                      <g class="pal-arm" stroke-width="5"><path d="M97 63q24 2 25-22"/><circle fill="#ff8064" cx="122" cy="38" r="5.8" stroke-width="3.5"/></g>
+                      <path d="M35 68Q14 76 10 58" stroke-width="5"/><circle fill="#ff8064" cx="10" cy="55" r="5.8" stroke-width="3.5"/>
+                      <g transform="rotate(9 66 60)">
+                        <path fill="url(#berry)" d="M66 31C20 16 2 66 52 98Q66 107 80 98C128 66 112 16 66 31Z"/>
+                        <path d="M33 52q2-9 11-12" stroke="#fff6d5" stroke-width="6"/>
+                        <path fill="#529f40" d="M62 25Q60 6 76 5q6 3 3 7-9 1-10 15Z"/>
+                        <path class="tuft" fill="url(#crown)" d="M66 25Q87 6 98 18q-2 7-15 9 16 3 15 13-17 5-27-7c-1 17-16 14-17 12q-2-8 3-13-17 8-24-3 6-8 19-6Q38 16 45 12q14-3 21 13Z"/>
+                        <g stroke="#ffe18f" stroke-width="3"><path d="M32 63l1 3M46 81l2 3M84 82l-2 3M98 61l-1 3M67 90v2M81 46v2M46 48v2"/></g>
+                        <g fill="#ffb095" stroke="none"><ellipse cx="44" cy="68" rx="7" ry="4"/><ellipse cx="88" cy="68" rx="7" ry="4"/></g>
+                        <g class="pal-eyes"><path d="M45 60q5-9 11 0m20 0q5-9 11 0"/></g>
+                        <path d="M58 66q8 2 16 0c-1 15-15 15-16 0Z" fill="#532b42" stroke-width="3"/><path d="M63 74q3-2 6 0" stroke="#ff938b" stroke-width="3"/>
+                      </g>
+                    </svg>
+                  </span>
+                </span>
+              </button>
+            </div>
+            <div class="details">
+              <h3 lang="en">Pantry Pals: Cozy Sort</h3>
+              <p data-en="Make room for a smiling strawberry and a carton of milk. Sort your favorite foods and unwind as each shelf falls into place.">Thư giãn cùng Tủ Lạnh Vui Nhộn. Xếp sữa, rau củ và những món ăn đáng yêu vào từng ngăn thật gọn gàng.</p>
+            </div>
+          </article>
+        </div>
       </div>
     </section>
+    </div>
     <section class="about" id="about" aria-labelledby="about-title">
       <svg class="cloud-edge top" viewBox="0 0 1440 64" preserveAspectRatio="none" aria-hidden="true"><use href="#mist"/></svg>
       <div class="wrap story">

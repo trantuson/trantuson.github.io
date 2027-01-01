@@ -22,10 +22,10 @@
   function setMotion(paused) {
     root.classList.toggle('paused', paused);
     root.classList.toggle('motion-ok', !paused);
-    artButtons.forEach(button => { button.hidden = paused || !button.animate; });
+    artButtons.forEach(button => { button.hidden = false; button.disabled = paused || !button.animate; });
     if (paused) {
       document.querySelectorAll('.confetti').forEach(el => el.remove());
-      document.querySelectorAll('.cover img').forEach(img => {
+      document.querySelectorAll('.cover img, .jumper').forEach(img => {
         if (img.getAnimations) img.getAnimations().forEach(effect => effect.cancel());
       });
     }
@@ -44,6 +44,17 @@
       if (text.attr) text.el.setAttribute(text.attr, text[lang]);
       else text.el.textContent = text[lang];
     }
+    // Leave real spaces between words for selection and accessible reading.
+    const heading = document.querySelector('.games-heading [data-en]');
+    const words = heading.textContent.split(' ');
+    heading.replaceChildren();
+    words.forEach((word, i) => {
+      const part = document.createElement('span');
+      part.textContent = word;
+      part.style.setProperty('--beat', i * .115 + 's');
+      if (i) heading.append(' ');
+      heading.append(part);
+    });
     for (const button of langs.children) button.setAttribute('aria-pressed', String(button.lang === lang));
     document.title = lang === 'vi' ? title : 'Monsolia Games — Indie Mobile Games | MindQuest & Pantry Pals';
     description.content = lang === 'vi' ? original : 'Discover MindQuest picture puzzles and the relaxing food sorting game Pantry Pals: Cozy Sort from Monsolia Games.';
@@ -124,15 +135,18 @@
   const finePointer = matchMedia('(hover: hover) and (pointer: fine)');
   for (const button of artButtons) {
     const card = button.closest('.game');
-    const cover = button.parentElement;
-    let frame;
+    const cover = card.querySelector('.cover');
+    const jumper = button.querySelector('.jumper');
+    const pantry = card.classList.contains('pantry');
+    const side = pantry ? -1 : 1;
+    let frame, flip;
     function reset() {
       cancelAnimationFrame(frame);
       card.style.removeProperty('--rx');
       card.style.removeProperty('--ry');
     }
     card.addEventListener('pointermove', event => {
-      if (!finePointer.matches || button.hidden || event.pointerType !== 'mouse') return;
+      if (!finePointer.matches || button.disabled || event.pointerType !== 'mouse') return;
       cancelAnimationFrame(frame);
       frame = requestAnimationFrame(() => {
         const box = card.getBoundingClientRect();
@@ -147,10 +161,27 @@
 
     // Use local coordinates so the burst also follows a tap on a small screen.
     button.addEventListener('click', event => {
-      if (button.hidden || !button.animate) return;
-      const x = event.detail ? event.offsetX : cover.clientWidth * .5;
-      const y = event.detail ? event.offsetY : cover.clientHeight * .52;
-      const pantry = card.classList.contains('pantry');
+      if (button.disabled || !button.animate) return;
+      const onImage = event.detail && !event.target.closest('.perch');
+      const x = onImage ? event.offsetX : cover.clientWidth * .5;
+      const y = onImage ? event.offsetY : cover.clientHeight * .52;
+      // Tuck, turn over the rim, land, then spring back to the starting spot.
+      const arc = Math.min(cover.clientWidth * .18, mobile.matches ? 80 : 104) * side;
+      const peak = mobile.matches ? 22 : Math.min(cover.clientWidth * .1, 48);
+      flip?.cancel();
+      button.classList.add('flipping');
+      flip = jumper.animate([
+        {transform:'none'},
+        {transform:'scale(1.16,.72)',offset:.1},
+        {transform:`translate(${arc*.52}px,-${peak}px) rotate(${side*175}deg)`,offset:.29},
+        {transform:`translateX(${arc}px) rotate(${side*360}deg) scale(1.15,.8)`,offset:.5},
+        {transform:`translate(${arc*.4}px,-${peak*.78}px) rotate(${side*342}deg)`,offset:.73},
+        {transform:`rotate(${side*360}deg) scale(1.08,.9)`,offset:.91},
+        {transform:`rotate(${side*360}deg)`}
+      ], {duration:990,easing:'ease-in-out'});
+      flip.onfinish = flip.oncancel = event => {
+        if (event.target === flip) button.classList.remove('flipping');
+      };
       const colors = pantry ? ['#ff5476','#fff1d0','#ff7979'] : ['#ffdf4a','#fffef1','#83ffdf'];
       const radius = Math.min(cover.clientWidth * .28, 132);
       cover.querySelectorAll('.confetti').forEach(el => el.remove());
@@ -191,7 +222,35 @@
         }
       }
     });
-    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+    // A tall screen may show both cards before the visitor chooses Games.
+    document.querySelectorAll('a[href="#games"]').forEach(link => {
+      link.addEventListener('click', () => {
+        if (!root.classList.contains('motion-ok')) return;
+        document.querySelectorAll('.launch.pop, #games-title.in-view').forEach(el => {
+          if (!el.getAnimations) return;
+          for (const effect of el.getAnimations({subtree:true})) {
+            if (['word-jump', 'ink-line', 'card-land'].includes(effect.animationName)) {
+              effect.currentTime = 0;
+              effect.play();
+            }
+          }
+        });
+      });
+    });
+    // Keep the observer on a stationary grid cell while its card flies in.
+    const cards = new IntersectionObserver(entries => {
+      for (const entry of entries) {
+        const cell = entry.target;
+        if (entry.intersectionRatio >= .18) {
+          cell.classList.add('in-view', 'pop');
+        } else if (!entry.isIntersecting) {
+          cell.classList.remove('in-view', 'pop');
+        }
+      }
+    }, {threshold:[0, .18]});
+    document.querySelectorAll('.reveal').forEach(el => {
+      (el.matches('.launch') ? cards : observer).observe(el);
+    });
   } else {
     document.querySelectorAll('.reveal').forEach(el => el.classList.add('in-view'));
   }

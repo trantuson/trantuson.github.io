@@ -107,7 +107,7 @@ h2{font-size:clamp(38px,4.2vw,57px);line-height:1.18}
 .game{border-radius:30px;background:white;padding:10px;box-shadow:0 6px 0 #f1e7d6,0 13px 30px #624c3210;border:2px solid #f1e7d6;transition:box-shadow .3s,transform .3s}
 .cover{position:relative;overflow:hidden;border-radius:20px;background:#d8c8fa}
 .cover img{width:100%;transition:transform .55s cubic-bezier(.2,.65,.35,1)}
-.game:nth-child(even) .cover{background:#ffc9a5}
+.pantry .cover{background:#ffc9a5}
 .badge{position:absolute;top:15px;left:15px;gap:6px;color:#24405c;background:#fff6e5;padding:7px 14px;border-radius:25px;box-shadow:0 3px 0 #31235026;font:800 16px/1.2 var(--display)}
 .badge .icon{width:17px;height:17px}
 .details{padding:23px 21px 20px}
@@ -238,19 +238,19 @@ header .brand img{filter:saturate(1.5) brightness(.88)}
 .motion-ok .pop .badge{animation:arrive .55s .22s backwards}
 .motion-ok .in-view .badge svg{animation:wiggle 4s 1s ease-in-out infinite}
 @media(min-width:761px){
-  .motion-ok .pantry.pop,.motion-ok .story-text.pop{animation-delay:.12s}
+  .motion-ok .story-text.pop{animation-delay:.12s}
 }
 @media(hover:hover) and (pointer:fine){
   .motion-ok .game:hover{transform:perspective(950px) translateY(-8px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .18s ease-out,box-shadow .3s;box-shadow:0 8px 0 #f0ddbf,0 21px 38px #68442024}
   .motion-ok .game:hover img{transform:scale(1.026)}
-  .motion-ok .game:hover .play-art svg,.motion-ok .light-switch:hover svg{transform:rotate(12deg) scale(1.13)}
+  .motion-ok .game:hover .play-art .cue,.motion-ok .light-switch:hover svg{transform:rotate(12deg) scale(1.13)}
 }
 .quest{--tone:#7651b4}
 .pantry{--tone:#247660}
 .game:focus-within{border-color:var(--tone)}
 .play-art{position:absolute;inset:0;width:100%;height:100%;z-index:2;display:flex;align-items:flex-end;justify-content:flex-end;padding:12px;color:var(--tone);border-radius:inherit}
 .play-art:focus-visible{outline:4px solid white;outline-offset:-6px}
-.play-art svg,.light-switch svg{pointer-events:none;width:40px;height:40px;padding:6px;background:#fffaf0;border:2px solid white;border-radius:50%;box-shadow:0 3px 0 #41245342,0 3px 8px #422a2133;transition:transform .28s}
+.play-art .cue,.light-switch svg{pointer-events:none;width:40px;height:40px;padding:6px;background:#fffaf0;border:2px solid white;border-radius:50%;box-shadow:0 3px 0 #41245342,0 3px 8px #422a2133;transition:transform .28s}
 .play-art:active svg,.light-switch:active svg{transform:scale(.88)}
 .lens{position:absolute;left:32.5%;top:18%;width:26.3%;aspect-ratio:1;border-radius:50%;overflow:hidden;pointer-events:none}
 .lens:before{content:"";position:absolute;inset:-25% -90%;background:linear-gradient(115deg,transparent 40%,#ffffffa6 48%,transparent 49% 51%,#ffffff80 52% 54%,transparent 55%);transform:translateX(-50%)}
@@ -325,7 +325,7 @@ header .brand img{filter:saturate(1.5) brightness(.88)}
 .motion-ok .contact:has(.email:hover,.email:focus-visible) .in-view .plane{animation:post 1.4s ease-in-out}
 @media(max-width:760px){
   .play-art{padding:9px}
-  .play-art svg{width:33px;height:33px;padding:4px}
+  .play-art .cue{width:33px;height:33px;padding:4px}
   .island{width:90%;max-width:350px;margin:auto}
   .story .cottage img{width:100%;max-width:none}
   .light-switch svg{width:43px;height:43px}
@@ -336,3 +336,109 @@ header .brand img{filter:saturate(1.5) brightness(.88)}
 .paused *,.paused *:before,.paused *:after{transition:none!important}
 .paused .game:hover,.paused .game:hover img,.paused .brand:hover img,.paused .email:hover,.paused .cta:hover,.paused .cta:hover .icon{transform:none}
 .paused .progress{display:none}
+
+/* The fixed grid cells keep the scroll targets steady while the cards land. */
+.games-stage{overflow:hidden;overflow:clip;background:radial-gradient(ellipse 34% 47% at 17% 49%,#f3e5ff9c,transparent),radial-gradient(ellipse 34% 47% at 83% 49%,#ffe2b99c,transparent)}
+.games{padding-top:54px}
+.games-heading{position:relative}
+.games-heading [data-en] span{display:inline-block;transform-origin:50% 90%}
+.comet{position:absolute;left:21%;bottom:-.15em;width:58%;height:.16em;border-radius:80% 25% 70% 30%;background:linear-gradient(90deg,#ffc143,#ff9641);transform:rotate(-1.5deg);transform-origin:left}
+.comet i,.perch i{position:absolute;background:#ffb325;clip-path:polygon(50% 0,62% 35%,100% 50%,62% 63%,50% 100%,38% 64%,0 50%,38% 36%)}
+.comet i{width:.48em;aspect-ratio:1;right:-.32em;top:-.19em}
+.collection{margin-top:clamp(54px,4.7vw,65px)}
+.launch{min-width:0}
+.game{height:100%;--side:1;--wait:0s}
+.pantry{--side:-1;--wait:.16s}
+.poster{position:relative;border-radius:20px}
+.play-art{overflow:visible;-webkit-tap-highlight-color:transparent}
+.play-art:disabled{cursor:default;color:inherit;opacity:1}
+.play-art:disabled .cue{display:none}
+.play-art .perch{position:absolute;bottom:98%;width:21%;aspect-ratio:132/124;left:6%;isolation:isolate;user-select:none}
+.pantry .perch{left:auto;right:6%}
+.perch:before{content:"";position:absolute;z-index:-1;bottom:0;left:20%;width:60%;height:11%;background:radial-gradient(ellipse,#40255d55,transparent 70%)}
+.jumper,.pal{display:block;width:100%;height:100%}
+.jumper{transform-origin:50% 55%}
+.pal{transform-origin:50% 94%;pointer-events:none;filter:drop-shadow(0 2px 0 #fff9ec)}
+.pal-eyes,.pal-arm,.tuft{transform-box:fill-box;transform-origin:center}
+.pal-arm{transform-origin:100% 88%}
+.pantry .pal-arm{transform-origin:0 90%}
+.tuft{transform-origin:50% 85%}
+.trinket{display:grid;place-content:center;position:absolute;left:106%;bottom:32%;width:31%;aspect-ratio:1;border-radius:27%;background:linear-gradient(#b497ff,#835be5);box-shadow:0 3px #5a3998,inset 0 2px #e6d7ff;color:white;font:800 clamp(15px,1.9vw,27px)/1 var(--display);rotate:14deg}
+.pantry .trinket{left:auto;right:107%;rotate:-13deg;background:linear-gradient(#ffa59a,#ff6275);box-shadow:0 3px #c73c59,inset 0 2px #ffdbbf;font-size:clamp(12px,1.55vw,21px)}
+.perch i{width:22%;aspect-ratio:1;top:23%;left:-23%}
+.perch i+i{width:14%;top:59%;left:-12%;background:#ff8063}
+.pantry .perch i{left:auto;right:-23%}
+.pantry .perch i+i{right:-12%;background:#75c595}
+@keyframes card-land{
+  0%{translate:calc(var(--side)*-34%) 85px;rotate:calc(var(--side)*-13deg);scale:.72;opacity:.15}
+  48%{translate:calc(var(--side)*1.6%) -16px;rotate:calc(var(--side)*2deg);scale:1.015;opacity:1}
+  68%{translate:0 5px;rotate:calc(var(--side)*-.7deg);scale:1.01 .986}
+  84%{translate:0 -4px;rotate:0deg;scale:.996 1.006}
+  100%{translate:0 0;scale:1}
+}
+@keyframes word-jump{
+  0%,26%,100%{transform:none}
+  4%{transform:scale(1.06,.9)}
+  11%{transform:translateY(-.22em) rotate(-3deg) scale(.97,1.06);color:#da6017}
+  17%{transform:scale(1.04,.92)}
+  21%{transform:translateY(-.06em)}
+}
+@keyframes ink-line{from{scale:0 1}to{scale:1}}
+@keyframes race{0%{translate:-45% 0;scale:.5;opacity:0}18%{opacity:1}68%{translate:0 0;scale:1.2}100%{translate:0 0;scale:1}}
+@keyframes double-hop{
+  0%,7%,59%,100%{transform:none}
+  12%{transform:scale(1.12,.79)}
+  25%{transform:translate(calc(var(--side)*11%),-34%) rotate(calc(var(--side)*12deg)) scale(.95,1.06)}
+  35%{transform:translateX(calc(var(--side)*18%)) scale(1.13,.82)}
+  46%{transform:translate(calc(var(--side)*7%),-17%) rotate(calc(var(--side)*-8deg))}
+  55%{transform:scale(1.07,.91)}
+  82%{transform:rotate(calc(var(--side)*-4deg)) scale(1,.96)}
+}
+@keyframes ground{0%,12%,35%,55%,100%{transform:none;opacity:1}25%,46%{transform:translateX(14%) scale(.65);opacity:.36}}
+@keyframes pal-wave{0%,48%,100%{rotate:0deg}12%,36%{rotate:calc(var(--side)*17deg)}24%{rotate:calc(var(--side)*-8deg)}}
+@keyframes pal-blink{0%,39%,44%,76%,81%,100%{scale:1}41%,78%{scale:1 .07}}
+@keyframes fling{0%,100%{translate:0 0}50%{translate:0 -41%;transform:rotate(calc(var(--side)*-22deg))}}
+@keyframes chime{0%,65%,100%{translate:0 0;rotate:0deg}73%{translate:0 -9%;rotate:4deg}81%{translate:0 1%;rotate:-4deg}88%{rotate:2deg}}
+@keyframes pulse-rays{0%,35%,100%{scale:1}15%{scale:1.19}25%{scale:.88}}
+.motion-ok .launch.pop{animation:none}
+.motion-ok .launch.pop .game{animation:card-land .92s cubic-bezier(.32,.07,.26,1) var(--wait) backwards}
+.motion-ok .launch.in-view .details h3{animation:arrive .52s calc(.32s + var(--wait)) backwards}
+.motion-ok .launch.in-view .badge{animation:arrive .5s calc(.39s + var(--wait)) backwards,chime 3.8s calc(1s + var(--wait)) infinite}
+.motion-ok #games-title.in-view [data-en] span{animation:word-jump 4.5s ease-in-out var(--beat) infinite}
+.motion-ok #games-title.in-view .comet{animation:ink-line .65s .32s ease-out backwards}
+.motion-ok #games-title.in-view .comet i{animation:race .78s .25s backwards,twinkle 2s 1.05s ease-in-out infinite}
+.motion-ok #games-title.in-view svg{animation:pulse-rays 4.5s .45s ease-in-out infinite}
+.quest{--rhythm:3.1s;--start:-.35s}
+.pantry{--rhythm:3.45s;--start:-2s}
+.motion-ok .in-view .pal{animation:double-hop var(--rhythm) ease-in-out var(--start) infinite}
+.motion-ok .in-view .perch:before{animation:ground var(--rhythm) ease-in-out var(--start) infinite}
+.motion-ok .in-view .pal-eyes{animation:pal-blink 4.9s var(--start) infinite}
+.motion-ok .in-view .pal-arm{animation:pal-wave 2.2s var(--start) ease-in-out infinite}
+.motion-ok .in-view .tuft{animation:wiggle 2.3s ease-in-out infinite}
+.motion-ok .in-view .trinket{animation:fling 2.2s ease-in-out var(--start) infinite}
+.motion-ok .in-view .perch i{animation:twinkle 1.75s ease-in-out infinite}
+.motion-ok .in-view .perch i+i{animation-delay:-.8s}
+.motion-ok .in-view .cue{animation:wiggle 3s infinite}
+.motion-ok .in-view .play-art:active .cue{transform:scale(.85)}
+@media(min-width:761px) and (max-width:1100px){
+  .play-art .perch{width:19%;left:3%}
+  .pantry .perch{left:auto;right:3%}
+  .trinket{bottom:10%}
+}
+@media(max-width:760px){
+  .games{padding-top:34px;--buddy:clamp(63px,18.5vw,82px)}
+  .collection{margin-top:calc(var(--buddy) + 47px);row-gap:calc(var(--buddy) + 50px)}
+  .play-art .perch{width:var(--buddy);left:8%}
+  .pantry .perch{left:auto;right:8%}
+  .pantry{--wait:0s}
+  .poster{border-radius:17px}
+  .trinket{font-size:18px}
+  .pantry .trinket{font-size:14px}
+  .games-heading{white-space:nowrap}
+}
+.motion-ok .in-view .flipping .pal{animation:none}
+.motion-ok .in-view .flipping .trinket{opacity:0}
+.trinket{transition:opacity .14s}
+@media(hover:hover) and (pointer:fine){
+  .motion-ok .in-view .game:hover .pal-arm{animation-duration:.85s}
+}
